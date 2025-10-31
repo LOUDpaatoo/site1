@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easter Egg 🎃</title>
+<style>
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top, #2b002b, #0b0014);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #ffb347;
+    font-family: 'Poppins', sans-serif;
+  }
+
+h1 {
+font-size: 2rem;
+text-align: center;
+animation: glow 1.5s ease-in-out infinite alternate;
+text-shadow: 0 0 10px #ff7518, 0 0 20px #ffb347;
+}
+
+@keyframes glow {
+from { text-shadow: 0 0 10px #ff7518; }
+to { text-shadow: 0 0 30px #ffb347; }
+}
+
+#timer {
+font-size: 1.5rem;
+margin-top: 20px;
+font-weight: bold;
+color: #ff7518;
+}
+
+/* Confete */
+.confetti {
+position: absolute;
+width: 10px;
+height: 10px;
+background-color: var(--confetti-color);
+top: -10px;
+animation: fall linear forwards;
+z-index: 1;
+}
+
+@keyframes fall {
+to {
+transform: translateY(100vh) rotate(720deg);
+opacity: 0;
+}
+}
+
+/* Decoração Halloween */
+.bat, .pumpkin {
+position: absolute;
+font-size: 2rem;
+animation: float 6s ease-in-out infinite;
+opacity: 0.8;
+z-index: 2;
+}
+
+.pumpkin {
+animation-duration: 7s;
+}
+
+@keyframes float {
+0% { transform: translateY(0px) rotate(0deg); }
+50% { transform: translateY(-20px) rotate(10deg); }
+100% { transform: translateY(0px) rotate(0deg); }
+} </style>
+
+</head>
+<body>
+
+<h1>🎃 Parabéns! Você encontrou um Easter Egg de Halloween! 🎃<br>
+Compareça à direção o mais rápido possível.<br>
+O prêmio é limitado a uma pessoa!</h1>
+
+<div id="timer">Tempo restante: 80s</div>
+
+<script>
+  // Timer regressivo
+  let tempo = 80;
+  const timerElement = document.getElementById("timer");
+  const contagem = setInterval(() => {
+    tempo--;
+    timerElement.textContent = `Tempo restante: ${tempo}s`;
+    if (tempo <= 0) {
+      clearInterval(contagem);
+      timerElement.textContent = "O tempo acabou! 👻";
+    }
+  }, 1000);
+
+  // Confetes
+  function criarConfete() {
+    const confete = document.createElement("div");
+    confete.classList.add("confetti");
+    confete.style.left = Math.random() * 100 + "vw";
+    confete.style.backgroundColor = `hsl(${Math.random() * 40 + 20}, 100%, 50%)`; // tons de laranja e vermelho
+    confete.style.animationDuration = 2 + Math.random() * 3 + "s";
+    document.body.appendChild(confete);
+    setTimeout(() => confete.remove(), 5000);
+  }
+
+  for (let i = 0; i < 200; i++) {
+    setTimeout(criarConfete, i * 20);
+  }
+
+  // Morcegos e abóboras
+  const emojis = ["🦇", "🎃", "🕸️", "🕷️"];
+  for (let i = 0; i < 15; i++) {
+    const deco = document.createElement("div");
+    deco.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    deco.classList.add(Math.random() > 0.5 ? "bat" : "pumpkin");
+    deco.style.left = Math.random() * 100 + "vw";
+    deco.style.top = Math.random() * 100 + "vh";
+    deco.style.animationDelay = Math.random() * 3 + "s";
+    document.body.appendChild(deco);
+  }
+</script>
+
+</body>
+</html>
